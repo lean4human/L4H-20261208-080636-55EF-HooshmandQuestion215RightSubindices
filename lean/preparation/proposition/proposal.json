@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a group, let $A\\subseteq G$, and put $D=A^{-1}A$. A right subfactor for $A$ is an inclusion-maximal set $B\\subseteq G$ for which every element of $AB$ has a unique representation $ab$ with $a\\in A$ and $b\\in B$.",
+      "id": "direct_subfactor",
+      "lean_fragment": "B.Pairwise fun b c => c ∉ (A⁻¹ * A) * {b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The right subfactor algorithm (RSFA) chooses $g_0\\in G$ arbitrarily. After choosing $g_0,\\ldots,g_n$, stop if $\\bigcup_{i=0}^{n}Dg_i=G$. Otherwise choose $g_{n+1}$ outside this union.",
+      "id": "greedy_choices",
+      "lean_fragment": "∀ ⦃i j : ι⦄, i < j → f j ∉ (A⁻¹ * A) * {f i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No run $g_0,\\ldots,g_N$ ends at a first covering index $N\\ge 0$",
+      "id": "finite_stop",
+      "lean_fragment": "(∀ (N : ℕ) (f : Fin (N + 1) → G), ¬ Hooshmand215.FiniteRun A N f) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every infinite run $(g_n)_{n\\ge 0}$ has $\\bigcup_{n\\ge 0}Dg_n=G$",
+      "id": "all_infinite_cover",
+      "lean_fragment": "(∀ f : ℕ → G, Hooshmand215.InfiniteRun A f → Hooshmand215.Covers A f) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lower and upper right subindices are\n$$\n\\lvert G:A\\rvert^-=\\inf_{B\\in\\mathrm{SubF}_r(G:A)}\\lvert B\\rvert,\\qquad\n\\lvert G:A\\rvert^+=\\sup_{B\\in\\mathrm{SubF}_r(G:A)}\\lvert B\\rvert.\n$$",
+      "id": "both_subindices",
+      "lean_fragment": "sInf (Hooshmand215.RightSubfactorCards A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If every RSFA run for $A$ is infinite and maximal, what are the lower and upper right subindices? The Lean target expresses the answer $\\lvert G:A\\rvert^-=\\lvert G:A\\rvert^+=\\aleph_0$ as a conditional statement.",
+      "id": "conditional_answer",
+      "lean_fragment": "Hooshmand215.RightLowerSubindex A = Cardinal.aleph0 ∧\n      Hooshmand215.RightUpperSubindex A = Cardinal.aleph0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-827472c7d08cb76e1932820736114b29c3838edd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formulates the two right-subindex equalities as an implication. Enumerating maximal direct packing sets proves the implication. The universal premise is impossible, since deleting the first term of an infinite legal run yields a noncovering legal run.",
+      "credit": "Mohammad Hadi Hooshmand proposed Question 2.15 in arXiv:2604.08724v1 on 9 April 2026, §2.2 p. 13. Lemma 2.9 and Theorem 2.12(f) are his related results. TrureTuring records the impossibility in the dossier for Problem 2.14(a) at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20, supported by HooshmandProblem214a.result.",
+      "motivation": "Question 2.15 considers the cardinalities of maximal direct right products when every RSFA run is infinite and maximal, in particular allowing uncountable groups.",
+      "statement": "Let $G$ be a group, let $A\\subseteq G$, and put $D=A^{-1}A$. A right subfactor for $A$ is an inclusion-maximal set $B\\subseteq G$ for which every element of $AB$ has a unique representation $ab$ with $a\\in A$ and $b\\in B$. Write $\\mathrm{SubF}_r(G:A)$ for the family of such sets. The lower and upper right subindices are\n$$\n\\lvert G:A\\rvert^-=\\inf_{B\\in\\mathrm{SubF}_r(G:A)}\\lvert B\\rvert,\\qquad\n\\lvert G:A\\rvert^+=\\sup_{B\\in\\mathrm{SubF}_r(G:A)}\\lvert B\\rvert.\n$$\n\nThe right subfactor algorithm (RSFA) chooses $g_0\\in G$ arbitrarily. After choosing $g_0,\\ldots,g_n$, stop if $\\bigcup_{i=0}^{n}Dg_i=G$. Otherwise choose $g_{n+1}$ outside this union. A run is maximal if the union of $Dg_i$ over all its terms is $G$.\n\nIf every RSFA run for $A$ is infinite and maximal, what are the lower and upper right subindices? The Lean target expresses the answer $\\lvert G:A\\rvert^-=\\lvert G:A\\rvert^+=\\aleph_0$ as a conditional statement.",
+      "title": "Hooshmand’s Question 2.15 on right subindices under universal RSFA maximality"
+    },
+    "zh": {
+      "contribution": "冻结目标将两个右子指标等于阿列夫零写成条件命题。通过枚举极大直积集合可得这两个条件等式。该全称前提本身不可能成立，因为删去无限合法运行的首项会得到不覆盖群的合法运行。",
+      "credit": "Mohammad Hadi Hooshmand 于 2026 年 4 月 9 日在 arXiv:2604.08724v1 第 2.2 节第 13 页提出问题 2.15。引理 2.9 与定理 2.12(f) 为其相关结果。TrureTuring 的固定提交 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 中，问题 2.14(a) 的档案记录该前提不可能成立，形式化依据为 HooshmandProblem214a.result。",
+      "motivation": "问题 2.15 研究所有右子因子算法运行均无限且极大时，极大直积右子因子的基数及下、上右子指标，包括不可数群。",
+      "statement": "设 $G$ 为群，$A\\subseteq G$，记 $D=A^{-1}A$。若 $AB$ 的每个元素均可唯一写成 $ab$（$a\\in A$、$b\\in B$），且 $B\\subseteq G$ 在此性质下按包含关系极大，则称 $B$ 为 $A$ 的右子因子。记全体右子因子为 $\\mathrm{SubF}_r(G:A)$。下、上右子指标分别是\n$$\n\\lvert G:A\\rvert^-=\\inf_{B\\in\\mathrm{SubF}_r(G:A)}\\lvert B\\rvert,\\qquad\n\\lvert G:A\\rvert^+=\\sup_{B\\in\\mathrm{SubF}_r(G:A)}\\lvert B\\rvert.\n$$\n\n右子因子算法（RSFA）任取首项 $g_0\\in G$。选出 $g_0,\\ldots,g_n$ 后，若 $\\bigcup_{i=0}^{n}Dg_i=G$，便停止。否则在该并集之外选取 $g_{n+1}$。若全部项对应的右平移 $Dg_i$ 之并覆盖 $G$，则称该运行极大。\n\n若关于 $A$ 的每个 RSFA 运行都无限且极大，下、上右子指标各是多少？Lean 目标将答案 $\\lvert G:A\\rvert^-=\\lvert G:A\\rvert^+=\\aleph_0$ 写成条件命题。",
+      "title": "Hooshmand 问题 2.15：所有右子因子算法运行均无限且极大时的右子指标"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-080636-55EF-HooshmandQuestion215RightSubindices",
+  "review_scope": {
+    "boundary_cases": "First covering index zero means one choice. The literal rule handles A=∅ by a constant noncovering run. For A nonempty legality implies distinct terms. Finite, countably infinite and uncountable groups are all covered.",
+    "correspondence": {
+      "conclusion": "The lower and upper right subindices of A both equal aleph-zero conditionally; the premise is impossible.",
+      "correspondence": "Pairwise avoidance is equivalent to injectivity of multiplication on A×B. Maximal direct sets define the subfactors. The Lean finite and infinite predicates preserve the exact stopping rule and quantifiers of the union version. Cardinal infimum and supremum are taken over all subfactors.",
+      "definitions": "Direct products by unique representation and inclusion-maximal right subfactors (§1), lower/upper cardinal subindices (§1.2), right greedy algorithm (14), stopping at first full cover, and full-union maximality (§2.2).",
+      "hypotheses": "For every group G and subset A, no finite first-covering run exists and every legal infinite run covers G.",
+      "reviewer": "site-review-cYOfHSl2jNTKqODj7ri7q69-wWfG2x7190KIEATYqp0",
+      "scope": "Full Question 2.15. The same premise occurs in the separate existential Problem 2.14(a). Problem 2.14(b) concerns mixed run lengths with an infinite maximal variant, and 2.14(c) concerns realization of the spectrum. The complete answer to 2.15 is conditional, with impossibility of its premise recorded by the later 2.14(a) settlement.",
+      "source_statement": "Question 2.15 asks “What happens for the right subindices of A if all the RSFA sequences related to A are infinite and maximal?” arXiv:2604.08724v1, §2.2, p. 13."
+    },
+    "dependencies": "Frozen source and Target.lean, Mathlib.Algebra.Group.Pointwise.Set.Basic and Mathlib.SetTheory.Cardinal.Order. The full conditional proof uses Mathlib.Data.Fintype.EquivFin, Mathlib.Order.Zorn and Mathlib.SetTheory.Cardinal.Basic. HooshmandProblem214a.result at the fixed TrureTuring commit is corroborating evidence for impossibility on infinite groups.",
+    "domains": "Groups of arbitrary type universe u and arbitrary subsets A and B, finite index types Fin (N+1), natural-indexed infinite runs, and cardinals in universe u.",
+    "nonvacuity": "The objects and right subfactor family exist for arbitrary groups and subsets. The joint universal premise has no instances, a mathematical conclusion of the later settlement, not an assumption inserted into the source target. A nonempty A has 1∈A⁻¹A. If no finite run stops, recursive extension produces a legal infinite run whose tail misses its first term. For A=∅ a constant legal infinite run misses every point. The conditional answer captures Question 2.15 as posed.",
+    "preparer": "site-publication-827472c7d08cb76e1932820736114b29c3838edd",
+    "reviewer": "site-review-cYOfHSl2jNTKqODj7ri7q69-wWfG2x7190KIEATYqp0",
+    "source_sha256": "07dfa90953d396a6526a88ccbd699e55a1794c430433eaa8d37db6b3805cd875",
+    "target_digest": "01a63e07938b3531aa087eccefc95fff78f5fa86b92dea43d10b5a2baa458e1f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "arXiv:2604.08724v1, §2.2, Question 2.15, p. 13. Right subfactors and subindices are defined on pp. 1 and 4, and RSFA runs and maximality on pp. 11–12.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Hadi Hooshmand posed Question 2.15. His Lemma 2.9 identifies countable right subfactors with maximal RSFA images, and Theorem 2.12(f) gives the lower right subindex when all runs are infinite and some are maximal. The upper value follows by enumerating a countably infinite subset of a putative uncountable right subfactor. The TrureTuring theorem D5.S3.Arith.Additive.HooshmandProblem214a.result excludes the universal premise for every infinite group. Its dossier explicitly records the consequence for Question 2.15.",
+    "revision": "827472c7d08cb76e1932820736114b29c3838edd",
+    "sha256": "07dfa90953d396a6526a88ccbd699e55a1794c430433eaa8d37db6b3805cd875"
+  },
+  "source_digest": "07dfa90953d396a6526a88ccbd699e55a1794c430433eaa8d37db6b3805cd875",
+  "sources": {
+    "README.md": {
+      "sha256": "07dfa90953d396a6526a88ccbd699e55a1794c430433eaa8d37db6b3805cd875"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Set.Basic\nimport Mathlib.SetTheory.Cardinal.Order\n\nopen scoped Pointwise\n\nuniverse u\n\n/-- A later choice avoids the right translate of the left difference set by any earlier choice. -/\ndef Hooshmand215.Greedy {G : Type u} [Group G] {ι : Type*} [LT ι]\n    (A : Set G) (f : ι → G) : Prop :=\n  ∀ ⦃i j : ι⦄, i < j → f j ∉ (A⁻¹ * A) * {f i}\n\n/-- The right translates of the left difference set cover the group. -/\ndef Hooshmand215.Covers {G : Type u} [Group G] {ι : Type*} (A : Set G) (f : ι → G) : Prop :=\n  ∀ x : G, ∃ i : ι, x ∈ (A⁻¹ * A) * {f i}\n\n/-- A finite RSFA run stops at its first covering index N. -/\ndef Hooshmand215.FiniteRun {G : Type u} [Group G]\n    (A : Set G) (N : ℕ) (f : Fin (N + 1) → G) : Prop :=\n  Hooshmand215.Greedy A f ∧ Hooshmand215.Covers A f ∧\n    ∀ n : Fin (N + 1), n.val < N → ∃ x : G, ∀ i ≤ n, x ∉ (A⁻¹ * A) * {f i}\n\n/-- An infinite RSFA run obeys the selection rule and never stops at a finite prefix. -/\ndef Hooshmand215.InfiniteRun {G : Type u} [Group G] (A : Set G) (f : ℕ → G) : Prop :=\n  Hooshmand215.Greedy A f ∧ ∀ n : ℕ, ∃ x : G, ∀ i ≤ n, x ∉ (A⁻¹ * A) * {f i}\n\n/-- The product AB is direct, expressed by the compatibility of distinct right choices. -/\ndef Hooshmand215.Direct {G : Type u} [Group G] (A B : Set G) : Prop :=\n  B.Pairwise fun b c => c ∉ (A⁻¹ * A) * {b}\n\n/-- A right subfactor is an inclusion-maximal set B for which AB is direct. -/\ndef Hooshmand215.IsRightSubfactor {G : Type u} [Group G] (A B : Set G) : Prop :=\n  Maximal (Hooshmand215.Direct A) B\n\ndef Hooshmand215.RightSubfactorCards {G : Type u} [Group G] (A : Set G) : Set Cardinal.{u} :=\n  {κ | ∃ B : Set G, Hooshmand215.IsRightSubfactor A B ∧ Cardinal.mk B = κ}\n\nnoncomputable def Hooshmand215.RightLowerSubindex {G : Type u} [Group G]\n    (A : Set G) : Cardinal.{u} :=\n  sInf (Hooshmand215.RightSubfactorCards A)\n\nnoncomputable def Hooshmand215.RightUpperSubindex {G : Type u} [Group G]\n    (A : Set G) : Cardinal.{u} :=\n  sSup (Hooshmand215.RightSubfactorCards A)\n\n/-- Hooshmand, arXiv:2604.08724v1, Question 2.15. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] (A : Set G),\n    (∀ (N : ℕ) (f : Fin (N + 1) → G), ¬ Hooshmand215.FiniteRun A N f) →\n    (∀ f : ℕ → G, Hooshmand215.InfiniteRun A f → Hooshmand215.Covers A f) →\n    Hooshmand215.RightLowerSubindex A = Cardinal.aleph0 ∧\n      Hooshmand215.RightUpperSubindex A = Cardinal.aleph0\n",
+    "state": "preparing",
+    "target_digest": "01a63e07938b3531aa087eccefc95fff78f5fa86b92dea43d10b5a2baa458e1f"
+  },
+  "target_id": "proposition"
+}
