@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-080636-55EF-HooshmandQuestion215RightSubindices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a group, let $A\\subseteq G$, and put $D=A^{-1}A$. A right subfactor for $A$ is an inclusion-maximal set $B\\subseteq G$ for which every element of $AB$ has a unique representation $ab$ with $a\\in A$ and $b\\in B$. Write $\\mathrm{SubF}_r(G:A)$ for the family of such sets. The lower and upper right subindices are\n$$\n\\lvert G:A\\rvert^-=\\inf_{B\\in\\mathrm{SubF}_r(G:A)}\\lvert B\\rvert,\\qquad\n\\lvert G:A\\rvert^+=\\sup_{B\\in\\mathrm{SubF}_r(G:A)}\\lvert B\\rvert.\n$$\n\nThe right subfactor algorithm (RSFA) chooses $g_0\\in G$ arbitrarily. After choosing $g_0,\\ldots,g_n$, stop if $\\bigcup_{i=0}^{n}Dg_i=G$. Otherwise choose $g_{n+1}$ outside this union. A run is maximal if the union of $Dg_i$ over all its terms is $G$.\n\nIf every RSFA run for $A$ is infinite and maximal, what are the lower and upper right subindices? The Lean target expresses the answer $\\lvert G:A\\rvert^-=\\lvert G:A\\rvert^+=\\aleph_0$ as a conditional statement.",
+          "title": "Hooshmand’s Question 2.15 on right subindices under universal RSFA maximality",
+          "value": "The question asks how the greedy selection rule controls the cardinalities of all maximal direct packings, including those in uncountable groups."
+        },
+        "zh": {
+          "statement": "设 $G$ 为群，$A\\subseteq G$，记 $D=A^{-1}A$。若 $AB$ 的每个元素均可唯一写成 $ab$（$a\\in A$、$b\\in B$），且 $B\\subseteq G$ 在此性质下按包含关系极大，则称 $B$ 为 $A$ 的右子因子。记全体右子因子为 $\\mathrm{SubF}_r(G:A)$。下、上右子指标分别是\n$$\n\\lvert G:A\\rvert^-=\\inf_{B\\in\\mathrm{SubF}_r(G:A)}\\lvert B\\rvert,\\qquad\n\\lvert G:A\\rvert^+=\\sup_{B\\in\\mathrm{SubF}_r(G:A)}\\lvert B\\rvert.\n$$\n\n右子因子算法（RSFA）任取首项 $g_0\\in G$。选出 $g_0,\\ldots,g_n$ 后，若 $\\bigcup_{i=0}^{n}Dg_i=G$，便停止。否则在该并集之外选取 $g_{n+1}$。若全部项对应的右平移 $Dg_i$ 之并覆盖 $G$，则称该运行极大。\n\n若关于 $A$ 的每个 RSFA 运行都无限且极大，下、上右子指标各是多少？Lean 目标将答案 $\\lvert G:A\\rvert^-=\\lvert G:A\\rvert^+=\\aleph_0$ 写成条件命题。",
+          "title": "Hooshmand 问题 2.15：所有右子因子算法运行均无限且极大时的右子指标",
+          "value": "该题考察贪心选点条件如何约束所有极大直积分解集合的基数，其中也涵盖不可数群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "arXiv:2604.08724v1, §2.2, Question 2.15, p. 13. Right subfactors and subindices are defined on pp. 1 and 4, and RSFA runs and maximality on pp. 11–12.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Hadi Hooshmand posed Question 2.15. His Lemma 2.9 identifies countable right subfactors with maximal RSFA images, and Theorem 2.12(f) gives the lower right subindex when all runs are infinite and some are maximal. The upper value follows by enumerating a countably infinite subset of a putative uncountable right subfactor. The TrureTuring theorem D5.S3.Arith.Additive.HooshmandProblem214a.result excludes the universal premise for every infinite group. Its dossier explicitly records the consequence for Question 2.15.",
+        "revision": "827472c7d08cb76e1932820736114b29c3838edd",
+        "sha256": "07dfa90953d396a6526a88ccbd699e55a1794c430433eaa8d37db6b3805cd875"
+      },
+      "state": "preparing",
+      "target_digest": "01a63e07938b3531aa087eccefc95fff78f5fa86b92dea43d10b5a2baa458e1f"
+    }
+  }
 }
