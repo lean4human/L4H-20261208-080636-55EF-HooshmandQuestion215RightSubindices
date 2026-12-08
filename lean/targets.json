@@ -24,6 +24,30 @@
           "value": "该题考察贪心选点条件如何约束所有极大直积分解集合的基数，其中也涵盖不可数群。"
         }
       },
+      "review": {
+        "boundary_cases": "First covering index zero means one choice. The literal rule handles A=∅ by a constant noncovering run. For A nonempty legality implies distinct terms. Finite, countably infinite and uncountable groups are all covered.",
+        "correspondence": {
+          "conclusion": "The lower and upper right subindices of A both equal aleph-zero conditionally; the premise is impossible.",
+          "correspondence": "Pairwise avoidance is equivalent to injectivity of multiplication on A×B. Maximal direct sets define the subfactors. The Lean finite and infinite predicates preserve the exact stopping rule and quantifiers of the union version. Cardinal infimum and supremum are taken over all subfactors.",
+          "definitions": "Direct products by unique representation and inclusion-maximal right subfactors (§1), lower/upper cardinal subindices (§1.2), right greedy algorithm (14), stopping at first full cover, and full-union maximality (§2.2).",
+          "hypotheses": "For every group G and subset A, no finite first-covering run exists and every legal infinite run covers G.",
+          "reviewer": "site-review-cYOfHSl2jNTKqODj7ri7q69-wWfG2x7190KIEATYqp0",
+          "scope": "Full Question 2.15. The same premise occurs in the separate existential Problem 2.14(a). Problem 2.14(b) concerns mixed run lengths with an infinite maximal variant, and 2.14(c) concerns realization of the spectrum. The complete answer to 2.15 is conditional, with impossibility of its premise recorded by the later 2.14(a) settlement.",
+          "source_statement": "Question 2.15 asks “What happens for the right subindices of A if all the RSFA sequences related to A are infinite and maximal?” arXiv:2604.08724v1, §2.2, p. 13."
+        },
+        "dependencies": "Frozen source and Target.lean, Mathlib.Algebra.Group.Pointwise.Set.Basic and Mathlib.SetTheory.Cardinal.Order. The full conditional proof uses Mathlib.Data.Fintype.EquivFin, Mathlib.Order.Zorn and Mathlib.SetTheory.Cardinal.Basic. HooshmandProblem214a.result at the fixed TrureTuring commit is corroborating evidence for impossibility on infinite groups.",
+        "domains": "Groups of arbitrary type universe u and arbitrary subsets A and B, finite index types Fin (N+1), natural-indexed infinite runs, and cardinals in universe u.",
+        "evidence": {
+          "audit_sha256": "66634d0fa18e4e17d1b91b9f736bd5b0741d6fa0fb432588b0b609c4cf6b5cc0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d60bbe53c2f9740814556822f747b9bea0b114eb32117bf2733836e03bfd9987"
+        },
+        "nonvacuity": "The objects and right subfactor family exist for arbitrary groups and subsets. The joint universal premise has no instances, a mathematical conclusion of the later settlement, not an assumption inserted into the source target. A nonempty A has 1∈A⁻¹A. If no finite run stops, recursive extension produces a legal infinite run whose tail misses its first term. For A=∅ a constant legal infinite run misses every point. The conditional answer captures Question 2.15 as posed.",
+        "preparer": "site-publication-827472c7d08cb76e1932820736114b29c3838edd",
+        "reviewer": "site-review-cYOfHSl2jNTKqODj7ri7q69-wWfG2x7190KIEATYqp0",
+        "source_sha256": "07dfa90953d396a6526a88ccbd699e55a1794c430433eaa8d37db6b3805cd875",
+        "target_digest": "01a63e07938b3531aa087eccefc95fff78f5fa86b92dea43d10b5a2baa458e1f"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "827472c7d08cb76e1932820736114b29c3838edd",
         "sha256": "07dfa90953d396a6526a88ccbd699e55a1794c430433eaa8d37db6b3805cd875"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01a63e07938b3531aa087eccefc95fff78f5fa86b92dea43d10b5a2baa458e1f"
     }
   }

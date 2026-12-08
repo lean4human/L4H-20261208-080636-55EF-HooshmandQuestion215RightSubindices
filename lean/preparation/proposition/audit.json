@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty and singleton B are covered by the pairwise condition. For empty A the direct condition is vacuous and maximality gives B=G. The RSFA hypotheses subsequently exclude empty A.",
+      "clause": "direct_subfactor",
+      "conclusion": "Direct multiplication on A×B and inclusion-maximal right subfactor.",
+      "definitions": "A collision ab=a'c is equivalent to c=(a')⁻¹ab. Equal right choices cancel, so the pairwise avoidance predicate is equivalent to unique representation on A×B. IsRightSubfactor uses inclusion maximality.",
+      "dependencies": "Hooshmand215.Direct, IsRightSubfactor, paper §1 and equation (14).",
+      "hypotheses": "Group multiplication and inverse, arbitrary A and B.",
+      "nonvacuity": "Zorn's lemma gives maximal direct sets because the union of any inclusion chain of direct sets is direct.",
+      "quantifiers": "Every group G of any fixed type universe, all subsets A and B, and each ordered pair of distinct elements b,c of B.",
+      "scope_and_credit": "Hooshmand, arXiv:2604.08724v1, pp. 1–2, §2.2 (14).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No condition precedes the first choice. For nonempty A, 1∈D, so legal choices are distinct. For empty A the literal union rule permits a constant infinite sequence.",
+      "clause": "greedy_choices",
+      "conclusion": "Greedy precisely encodes the selection rule.",
+      "definitions": "D=A⁻¹A; Dg_i is the right translate of the left difference set. Avoiding the union is equivalent to avoiding each translate.",
+      "dependencies": "Hooshmand215.Greedy; §2.2, union version and (14).",
+      "hypotheses": "The first term is arbitrary, and after each noncovering prefix a later legal choice is allowed.",
+      "nonvacuity": "Every single element is a legal initial prefix. If a legal prefix has no cover then an uncovered point can extend it.",
+      "quantifiers": "For any ordered indices i<j of a finite or natural-indexed run, all earlier translates are avoided.",
+      "scope_and_credit": "Hooshmand, arXiv:2604.08724v1, §2.2, pp. 11–12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 includes the case of just one choice. A finite maximal direct set for nonempty A would yield a finite enumerated stopping run.",
+      "clause": "finite_stop",
+      "conclusion": "No finite stopping run exists.",
+      "definitions": "FiniteRun requires Greedy, Covers and a witness outside the earlier translates for every strictly earlier prefix.",
+      "dependencies": "Hooshmand215.FiniteRun and Covers; §2.2 and Theorem 2.12(b).",
+      "hypotheses": "The original stopping rule is the first index with full coverage.",
+      "nonvacuity": "Each legal run with full union stops at its first covering index. Under the joint premise the finite branch is absent.",
+      "quantifiers": "Every N≥0 and every sequence of length N+1 is excluded when it is a first-covering legal run.",
+      "scope_and_credit": "Hooshmand, arXiv:2604.08724v1, §2.2, pp. 11–13, Question 2.15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For A empty the constant sequence is legal and noncovering. For nonempty A each later choice witnesses the gap at its immediately preceding prefix. A tail of an infinite legal run misses its removed head by inverse-symmetry of D.",
+      "clause": "all_infinite_cover",
+      "conclusion": "All infinite legal runs have full coverage.",
+      "definitions": "InfiniteRun requires legal choices and a point outside each finite prefix. Covers quantifies over each point of G and requires membership in some translate.",
+      "dependencies": "Hooshmand215.InfiniteRun, Greedy, Covers. Pinned HooshmandProblem214a.result supplies a first-covering finite run or noncovering infinite run on infinite groups.",
+      "hypotheses": "No finite stopping run and every infinite run is maximal, as stated in Question 2.15.",
+      "nonvacuity": "The joint premise is impossible. With no finite run, one can extend each legal finite prefix, and dropping the first term gives a noncovering infinite run. This impossibility is the subsequent mathematical resolution documented by the fixed TrureTuring dossier.",
+      "quantifiers": "Every function from naturals to G satisfying the infinite-run predicate is required to cover G.",
+      "scope_and_credit": "Hooshmand, arXiv:2604.08724v1, Question 2.15. Fixed TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20, Problems/hooshmand-2026-problem-2-14a.md lines 98–102.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The family exists by Zorn. Its cardinals are bounded by the cardinal of G, including uncountable groups. The empty subset case follows the literal definitions.",
+      "clause": "both_subindices",
+      "conclusion": "The lower right subindex is the infimum and the upper one is the supremum over the same entire family.",
+      "definitions": "RightSubfactorCards enumerates exactly these cardinals, and RightLowerSubindex and RightUpperSubindex use sInf and sSup.",
+      "dependencies": "Hooshmand215.RightSubfactorCards, RightLowerSubindex, RightUpperSubindex. §1.2 definitions of subindices.",
+      "hypotheses": "Arbitrary group and subset. The two RSFA hypotheses of Question 2.15 are retained.",
+      "nonvacuity": "The cardinal family is nonempty independently of RSFA. The joint RSFA premise is impossible as established separately.",
+      "quantifiers": "For the family of all inclusion-maximal direct right factors B, form the set of Cardinal.mk B. Both infimum and supremum are in Cardinal.{u}.",
+      "scope_and_credit": "Hooshmand, arXiv:2604.08724v1, §1.2, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In arbitrary groups a finite maximal direct B would give a forbidden finite run. An infinite B admits a countable injective enumeration whose image must cover; pairwise avoidance then forces every b in B into this image. This excludes uncountable subfactors.",
+      "clause": "conditional_answer",
+      "conclusion": "Both right subindices conditionally equal aleph-zero. In fact there are no instances of the premise.",
+      "definitions": "The infimum and supremum are those of the full cardinal family, not just images of countable runs.",
+      "dependencies": "Lemma 2.9 and Theorem 2.12(f) give the source context. The independently compiled wishpool_solution proves the exact conjunction using Mathlib. The pinned upstream declaration and adapter independently establish impossibility on infinite groups.",
+      "hypotheses": "Absence of finite stopping runs and full coverage of every legal infinite run.",
+      "nonvacuity": "The conditional is true and vacuous because the tail of an infinite legal sequence cannot cover its original first term. The source poses the question before that later resolution. The proof also establishes the two conditional cardinal equalities directly by enumerating maximal sets.",
+      "quantifiers": "For each G and A satisfying both universal run hypotheses, both cardinal equalities hold.",
+      "scope_and_credit": "Hooshmand, Question 2.15, p. 13. Original author credited. TrureTuring 2.14(a) result documents the later resolution of the premise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d60bbe53c2f9740814556822f747b9bea0b114eb32117bf2733836e03bfd9987",
+  "repository": "lean4human/L4H-20261208-080636-55EF-HooshmandQuestion215RightSubindices",
+  "reviewer_operation": "site-review-cYOfHSl2jNTKqODj7ri7q69-wWfG2x7190KIEATYqp0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The versioned arXiv source gives the definitions of direct products and inclusion-maximal right subfactors in §1, the lower and upper subindices in §1.2, and the finite-first-cover and infinite maximality rules in §2.2. The frozen bilingual statement and Lean encode those definitions and both universal hypotheses. The conditional equalities to aleph-zero follow from enumerating maximal direct sets, first excluding finite sets using the absence of stopping runs and then showing every infinite set equals the image of an injective natural-indexed covering run. This works at arbitrary type universe, including uncountable groups. The premise is itself impossible, as the pinned TrureTuring 2.14(a) result and the tail argument establish. Problem 2.14(a) asks for existence of the premise on infinite groups, whereas the distinct Question 2.15 asks about the subindices under that premise. Problem 2.14(b) asks for mixed finite and infinite runs and 2.14(c) for the exact spectrum. The original paper states Question 2.15 and gives related results in Lemma 2.9 and Theorem 2.12(f), which has the weaker assumption of some maximal infinite run. Its complete arbitrary-group conditional answer is not stated as a theorem there. Attribution and the fixed prior solution references accurately reflect these distinctions.",
+  "source_digest": "07dfa90953d396a6526a88ccbd699e55a1794c430433eaa8d37db6b3805cd875",
+  "target_id": "proposition"
+}
